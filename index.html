@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiise AI & Agentic Strategy - Leadership Team Briefing</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent: #ed8936;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --highlight: #ebf8ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 48px 0;
+        }
+        header h1 { font-size: 2.2em; margin-bottom: 8px; }
+        header .subtitle { font-size: 1.15em; opacity: 0.9; margin-bottom: 16px; }
+        header .meta { font-size: 0.9em; opacity: 0.7; }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        nav .container { display: flex; flex-wrap: wrap; gap: 8px; }
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        nav a:hover { background: var(--highlight); color: var(--primary); }
+
+        /* Sections */
+        section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        section:last-child { border-bottom: none; }
+        h2 {
+            font-size: 1.6em;
+            color: var(--primary);
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        h3 { font-size: 1.2em; color: var(--secondary); margin: 24px 0 12px; }
+        h4 { font-size: 1.05em; color: var(--primary); margin: 16px 0 8px; }
+        p { margin-bottom: 12px; }
+
+        /* Idea Cards */
+        .idea-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin: 24px 0;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .idea-card h3 { margin-top: 0; color: var(--primary); }
+        .idea-card .idea-number {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        /* Tags */
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tag-effort-low { background: #c6f6d5; color: #22543d; }
+        .tag-effort-med { background: #fefcbf; color: #744210; }
+        .tag-effort-high { background: #fed7d7; color: #742a2a; }
+        .tag-impact { background: #bee3f8; color: #2a4365; }
+        .tag-vertical { background: #e9d8fd; color: #44337a; }
+        .tag-bc { background: #feebc8; color: #7b341e; }
+        .tag-external { background: #b2f5ea; color: #234e52; }
+
+        /* Evidence boxes */
+        .evidence {
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            font-size: 0.92em;
+        }
+        .evidence-title {
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 8px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .evidence ul { padding-left: 20px; }
+        .evidence li { margin-bottom: 6px; }
+        .evidence a { color: var(--secondary); }
+
+        /* Competitor box */
+        .competitor-box {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            font-size: 0.92em;
+        }
+        .competitor-box .comp-title {
+            font-weight: 700;
+            color: #c53030;
+            margin-bottom: 8px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quote blocks */
+        blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 12px 20px;
+            margin: 16px 0;
+            background: #fffaf0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #4a5568;
+        }
+        blockquote cite {
+            display: block;
+            font-style: normal;
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.92em;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        tr:hover { background: var(--highlight); }
+
+        /* Priority matrix */
+        .matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .matrix-cell {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .matrix-cell h4 {
+            margin-top: 0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+        .q1 h4 { background: #c6f6d5; color: #22543d; }
+        .q2 h4 { background: #bee3f8; color: #2a4365; }
+        .q3 h4 { background: #fefcbf; color: #744210; }
+        .q4 h4 { background: #fed7d7; color: #742a2a; }
+        .matrix-cell ol { padding-left: 20px; margin-top: 12px; }
+        .matrix-cell li { margin-bottom: 6px; font-size: 0.92em; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .stat-source {
+            font-size: 0.72em;
+            color: #a0aec0;
+            margin-top: 4px;
+        }
+
+        /* Roadmap */
+        .roadmap {
+            position: relative;
+            padding-left: 40px;
+            margin: 24px 0;
+        }
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--secondary);
+        }
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 24px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 24px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+        .roadmap-phase {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* Print styles */
+        @media print {
+            nav { position: static; }
+            .idea-card { break-inside: avoid; }
+            header { background: var(--primary) !important; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .matrix { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            header h1 { font-size: 1.6em; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>AI & Agentic Capabilities Strategy for Wiise</h1>
+        <div class="subtitle">High-Impact, Implementable Ideas for the Australia & New Zealand Mid-Market ERP</div>
+        <div class="meta">Prepared for the Wiise Leadership Team &bull; March 2026 &bull; Confidential</div>
+    </div>
+</header>
+
+<nav>
+    <div class="container">
+        <a href="#market">Market Context</a>
+        <a href="#ideas">Strategic Ideas</a>
+        <a href="#competitors">Competitor Landscape</a>
+        <a href="#priority">Priority Matrix</a>
+        <a href="#roadmap">Implementation Roadmap</a>
+        <a href="#technical">Technical Approach</a>
+        <a href="#references">References</a>
+    </div>
+</nav>
+
+<!-- ============================================ -->
+<!-- SECTION: MARKET CONTEXT -->
+<!-- ============================================ -->
+<section id="market">
+<div class="container">
+    <h2>Market Context & Why Now</h2>
+
+    <p>The ERP industry is undergoing its most significant transformation in decades. AI and agentic capabilities are moving from experimentation to core product features, and the window for mid-market differentiation is open <em>now</em>.</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">40%</div>
+            <div class="stat-label">of enterprise apps will have task-specific AI agents by end of 2026</div>
+            <div class="stat-source">Gartner, Aug 2025</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">62%</div>
+            <div class="stat-label">of cloud ERP spending will be on AI-enabled solutions by 2027</div>
+            <div class="stat-source">Gartner, Feb 2026</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">30%</div>
+            <div class="stat-label">faster financial close predicted for organisations using AI-embedded cloud ERP by 2028</div>
+            <div class="stat-source">Gartner, Feb 2026</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">$270B</div>
+            <div class="stat-label">projected AI application software market (CRM, ERP, productivity) &mdash; tripling in 2 years</div>
+            <div class="stat-source">Gartner, Jan 2026</div>
+        </div>
+    </div>
+
+    <blockquote>
+        "Every employee and every task across the globe will get adapted to AI and will improve with AI."
+        <cite>&mdash; Vishal Talwar, Chief Digital & Information Officer, FedEx (via <a href="https://www.pymnts.com/artificial-intelligence-2/2026/fedex-plans-agent-workforce-in-over-50percent-of-workflows-by-2028/" style="color:#4a5568">PYMNTS, 2026</a>)</cite>
+    </blockquote>
+
+    <h3>What Does "Agentic AI" Mean for ERP?</h3>
+    <p>Unlike traditional automation (rules-based, linear), agentic AI systems can <strong>interpret context, plan multi-step responses, and take action across systems</strong>. FedEx is already deploying hierarchical agent structures&mdash;a "manager agent" overseeing workflows while "worker agents" execute tasks and "audit agents" verify outcomes. They plan to embed AI agents into <strong>more than 50% of operational workflows by 2028</strong>. (<a href="https://www.pymnts.com/artificial-intelligence-2/2026/fedex-plans-agent-workforce-in-over-50percent-of-workflows-by-2028/">Source</a>)</p>
+
+    <h3>The AU/NZ Mid-Market Opportunity</h3>
+    <p>MYOB's 2025 mid-market survey shows that <strong>43% of Australian mid-sized businesses plan to upgrade finance/accounting solutions</strong> and <strong>36% plan to upgrade ERP systems</strong>. AI is driving purchasing decisions. The NDIS sector alone faces tightening compliance requirements (mandatory registration for SIL providers from July 2026), with providers spending <strong>40% of operational time on compliance and admin tasks</strong>. (<a href="https://www.myob.com/au/insight/post/midsized-business-ai-payoff">MYOB Survey</a>, <a href="https://teamdsc.com.au/resources/an-ai-framework-for-ndis-providers">Team DSC</a>)</p>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: 10 STRATEGIC IDEAS -->
+<!-- ============================================ -->
+<section id="ideas">
+<div class="container">
+    <h2>10 High-Impact AI Ideas for Wiise</h2>
+    <p>Each idea is evaluated for implementation effort, sales/marketing impact, and backed by market evidence. Ideas are ordered by our recommended priority (quick wins first).</p>
+
+    <!-- IDEA 1 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">1</span> AI-Powered Accounts Payable Agent</h3>
+        <p><strong>What:</strong> An autonomous agent that reads supplier invoices (PDF, email, image), extracts data via OCR/AI, matches against purchase orders and vendor records in Business Central, auto-codes GL accounts, and routes for approval. Handles exceptions by flagging discrepancies for human review.</p>
+        <p><strong>Why this is a quick win:</strong> AP processing is a universal pain point. Every Wiise customer processes invoices. The ROI is immediately quantifiable and the "before vs. after" demo is compelling for sales.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-low">Low-Med Effort</span>
+            <span class="tag tag-impact">Very High Sales Impact</span>
+            <span class="tag tag-bc">Business Central Native</span>
+            <span class="tag tag-vertical">All Verticals</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>Microsoft has already shipped a Payables Agent</strong> for Business Central (2025 Wave 2) that automates AP end-to-end. Wiise can extend and customise this with Australian-specific logic (GST handling, RCTI, AU bank formats). (<a href="https://learn.microsoft.com/en-us/dynamics365/release-plan/2025wave2/smb/dynamics365-business-central/copilot-agents">Microsoft Learn</a>)</li>
+                <li><strong>Manual invoice processing costs $12.88&ndash;$19.83 per invoice</strong>; AI automation reduces this to $1.83&ndash;$2.36 per invoice &mdash; a <strong>70%+ cost reduction</strong>. (<a href="https://www.artsyltech.com/blog/invoice-processing-automation-guide">Artsyl Tech</a>)</li>
+                <li><strong>ROI of 200&ndash;600% in year one</strong> for businesses processing 500+ invoices/month. (<a href="https://www.artsyltech.com/blog/invoice-processing-automation-guide">Artsyl Tech</a>)</li>
+                <li><strong>MYOB Acumatica launched AI AP Bill Entry</strong> that reads supplier invoices and automates data entry. Wiise must match or exceed this. (<a href="https://www.accountantsdaily.com.au/technology/21934-myob-automatica-launches-new-ai-experiences">Accountants Daily</a>)</li>
+                <li><strong>NDIS provider Entiprius</strong> reports 94% of invoices AI-processed within 8&ndash;12 weeks, with 60% fully autonomous. (<a href="https://www.entiprius.com/solutions/ndis-plan-management-software">Entiprius</a>)</li>
+            </ul>
+        </div>
+
+        <div class="competitor-box">
+            <div class="comp-title">Competitor Watch</div>
+            <ul>
+                <li><strong>MYOB Acumatica:</strong> Already shipping AI AP Bill Entry with automated routing for approvals.</li>
+                <li><strong>NetSuite:</strong> AI-assisted transaction matching and reconciliation in 2026 R1.</li>
+                <li><strong>Business Central native:</strong> Microsoft's Payables Agent available &mdash; Wiise needs to activate and customise for AU/NZ.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 2 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">2</span> "Ask Wiise" &mdash; Natural Language ERP Chat Assistant</h3>
+        <p><strong>What:</strong> A conversational AI overlay that lets users query their ERP data in plain English. Examples: <em>"What's our top-selling product in QLD this quarter?"</em>, <em>"Show me overdue invoices over $5,000"</em>, <em>"How does this month's revenue compare to last year?"</em> The agent translates natural language into queries against Business Central data and returns answers, charts, or actionable summaries.</p>
+        <p><strong>Why this is a quick win:</strong> Hugely differentiated demo experience for sales. Solves the perennial complaint that ERP data is hard to access. Can be built as an external agent (web/Teams/Slack) that queries BC via APIs.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-med">Medium Effort</span>
+            <span class="tag tag-impact">Very High Sales Impact</span>
+            <span class="tag tag-external">External Agent</span>
+            <span class="tag tag-vertical">All Verticals</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>NetSuite launched "Ask Oracle"</strong> at SuiteWorld 2025 &mdash; natural language queries in the global search bar, returning visual answers. This has become a headline feature for NetSuite demos. (<a href="https://erp.today/2025-was-a-pivotal-point-for-oracle-netsuite-where-its-ai-roadmap-is-heading-in-2026/">ERP Today</a>)</li>
+                <li><strong>MYOB Acumatica announced an AI Assistant</strong> with predictive text, autocomplete, and an AI Advisor for anomaly detection and predictive forecasting. (<a href="https://alphabiz.com.au/ai-in-myob-blog/">AlphaBiz</a>)</li>
+                <li><strong>Business Central's "Analysis Assist"</strong> already lets users type natural language questions for data analysis. Wiise can extend this with richer visualisations and domain-specific training. (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/copilot-overview">Microsoft Learn</a>)</li>
+                <li><strong>72% of businesses plan to implement NLP technologies</strong> in customer-facing and internal roles. (<a href="https://medium.com/techsutra/natural-language-to-sql-how-ai-is-transforming-data-queries-in-2025-c66250668bfd">Medium/Techsutra</a>)</li>
+                <li>Academic research confirms viability: an arXiv paper on <em>"Chatting with your ERP"</em> demonstrates a REACT-based agent that can query ERP databases via natural language with human-in-the-loop verification. (<a href="https://arxiv.org/html/2507.23429v1">arXiv</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 3 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">3</span> AI Sales Order Agent (Email-to-Order)</h3>
+        <p><strong>What:</strong> An agent that monitors a shared inbox (or integrates with Outlook), reads incoming customer purchase orders (PDFs, email body, images), extracts line items, matches against the product catalogue and customer pricing in BC, creates draft sales orders, and notifies the sales rep for review. Handles ambiguity by asking clarifying questions via email reply.</p>
+        <p><strong>Why this is a quick win:</strong> Microsoft has <strong>already built this</strong> as the Sales Order Agent for Business Central. Wiise can activate, brand, and extend it with AU-specific logic (GST, Australian address formats, industry-specific catalogues).</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-low">Low Effort</span>
+            <span class="tag tag-impact">High Sales Impact</span>
+            <span class="tag tag-bc">Business Central Native</span>
+            <span class="tag tag-vertical">Supply Chain / Distribution</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>Microsoft's Sales Order Agent</strong> for BC reads customer emails, generates quotes, processes PDF/image attachments, and supports multiple shipping addresses. (<a href="https://learn.microsoft.com/en-us/dynamics365/release-plan/2025wave2/smb/dynamics365-business-central/copilot-agents">Microsoft Learn</a>)</li>
+                <li><strong>Salesforce Agentforce</strong> handles 46% of Reddit's support cases autonomously and cut resolution times by 84%. Shows the power of email/ticket-based AI agents. (<a href="https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/">Salesforce</a>)</li>
+                <li><strong>Business Central's Copilot "Sales Line Suggestions"</strong> already suggests items based on purchase history and seasonal trends. The Sales Order Agent goes further with full email-to-order automation. (<a href="https://www.randgroup.com/insights/microsoft/dynamics-365/business-central/top-12-copilot-features-in-dynamics-365-business-central/">Rand Group</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 4 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">4</span> AI-Powered Bank Reconciliation & Cash Flow Forecasting</h3>
+        <p><strong>What:</strong> Enhance Business Central's existing bank reconciliation with smarter AI matching that learns from historical patterns, auto-categorises transactions, flags anomalies, and provides rolling 13-week cash flow forecasts powered by ML models trained on the customer's own transaction history, seasonality, and payment patterns.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-low">Low-Med Effort</span>
+            <span class="tag tag-impact">High Sales Impact</span>
+            <span class="tag tag-bc">Business Central Native</span>
+            <span class="tag tag-vertical">All Verticals</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>Business Central already has AI-assisted bank reconciliation</strong> via Copilot and Azure AI-powered cash flow forecasting. Wiise can enhance this with AU bank-specific rules and richer forecasting. (<a href="https://erpsoftwareblog.com/2025/08/the-power-of-ai-in-business-central-automation-forecasting-why-it-matters/">ERP Software Blog</a>)</li>
+                <li><strong>McKinsey reports ML models improve short-term cash forecast accuracy by 30&ndash;50%.</strong> (<a href="https://www.statement.io/blog/cash-flow-forecasting-methods-challenges-and-how-ai-can-help">Statement.io</a>)</li>
+                <li><strong>Gartner predicts a 30% faster financial close by 2028</strong> for organisations using cloud ERP with embedded AI. (<a href="https://www.gartner.com/en/newsroom/press-releases/2026-02-24-gartner-predicts-embedded-ai-in-cloud-erp-applications-will-drive-a-30-percent-faster-financial-close-by-2028">Gartner</a>)</li>
+                <li><strong>GTreasury reports 30% improvement</strong> in cash flow predictions and 90% reduction in manual reconciliation time. (<a href="https://www.gtreasury.com/solutions/cash/cash-flow-forecasting/ar-ap">GTreasury</a>)</li>
+                <li>Cash flow management software market growing at <strong>16.34% CAGR to $9.65B by 2031</strong>. (<a href="https://www.invensis.net/blog/impact-of-ai-on-cash-flow-management">Invensis</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 5 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">5</span> NDIS Compliance & Documentation Agent</h3>
+        <p><strong>What:</strong> An AI agent purpose-built for NDIS providers that automates: progress note generation from voice/text input, NDIS price guide validation, service agreement compliance checking, incident/complaint logging with auto-categorisation, and audit readiness reports. Can integrate with BC for billing and reconciliation against NDIS plans.</p>
+        <p><strong>Why this matters:</strong> NDIS is a core Wiise vertical. The regulatory environment is tightening (mandatory SIL registration from July 2026), and providers are drowning in compliance paperwork. A purpose-built agent differentiates Wiise from generic ERP competitors who don't understand this market.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-med">Medium Effort</span>
+            <span class="tag tag-impact">Very High Sales Impact</span>
+            <span class="tag tag-external">External Agent + BC Integration</span>
+            <span class="tag tag-vertical">NFP / NDIS</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>NDIS providers spend 40% of operational time on compliance and admin.</strong> 73% of participants want more responsive, personalised service. (<a href="https://automationsuite.buildfastblog.com/article/ndis-provider-ai-automation-guide-streamline-compliance-and-participant-management-2025">Automation Suite</a>)</li>
+                <li><strong>Willow</strong> (launched March 2026) is an AI-powered NDIS compliance platform for evidence, incidents, complaints, and audit readiness. Shows strong market demand. (<a href="https://www.openpr.com/news/4417896/willow-launches-ai-powered-ndis-compliance-platform-built">OpenPR</a>)</li>
+                <li><strong>Imploy Healthcare</strong> uses AI to transform raw carer notes into compliant summaries and optimise shift matching. (<a href="https://www.imploy.com.au/healthcare/resources/top-5-ndis-software-solutions-in-australia-for-2025">Imploy</a>)</li>
+                <li>The <strong>NDIS Quality and Safeguards Commission</strong> announced mandatory registration for SIL providers from July 2026, driving compliance technology demand. (<a href="https://teamdsc.com.au/resources/an-ai-framework-for-ndis-providers">Team DSC</a>)</li>
+                <li>The <strong>NDIS has released an AI framework</strong> (developed by CSIRO) for safe AI-enabled assistive technology, signalling regulatory openness to AI adoption. (<a href="https://www.ndis.gov.au/news/8492-framework-artificial-intelligence-enabled-assistive-technology-supports-under-ndis">NDIS.gov.au</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 6 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">6</span> Intelligent Demand Forecasting & Inventory Optimisation</h3>
+        <p><strong>What:</strong> An AI-powered forecasting engine that analyses historical sales data, seasonal patterns, promotional calendars, and external signals to predict demand at the SKU level. Automatically generates suggested purchase orders and transfer orders to optimise stock levels across warehouses. Alerts when stockout risk exceeds thresholds.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-med">Medium Effort</span>
+            <span class="tag tag-impact">Very High Sales Impact</span>
+            <span class="tag tag-external">External Engine + BC Integration</span>
+            <span class="tag tag-vertical">Supply Chain / Manufacturing / Distribution</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>McKinsey: AI-driven forecasting reduces lost sales by up to 65%.</strong> 61% of surveyed businesses report cost reductions from AI in supply chain. (<a href="https://indatalabs.com/blog/ai-demand-forecasting">InDataLabs</a>)</li>
+                <li>A <strong>5,000-SKU wholesale distributor achieved 47% inventory turns boost, 75% stockout reduction, and 480% first-year ROI</strong> on a $150K AI forecasting investment. (<a href="https://www.agilesoftlabs.com/blog/2026/02/ai-inventory-demand-forecasting">AgileSoft Labs</a>)</li>
+                <li><strong>NetSuite's AI analyses global weather, social media trends, and geopolitical stability</strong> to predict demand spikes. (<a href="https://gurussolutions.com/netsuite-ai-2026-capabilities-and-features">Gurus Solutions</a>)</li>
+                <li>Industry benchmarks show <strong>10&ndash;20% forecasting accuracy gains and 2&ndash;3% revenue uplift</strong> from AI demand planning. (<a href="https://www.oracle.com/scm/ai-demand-forecasting/">Oracle</a>)</li>
+                <li><strong>FedEx's "Shipment Eligibility Orchestrator"</strong> uses ML to dynamically route packages in real time, demonstrating the power of AI-driven logistics decision-making. (<a href="https://aiexpert.network/ai-at-fedex/">AIX</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 7 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">7</span> AI-Powered Smart Pricing Agent</h3>
+        <p><strong>What:</strong> An agent that analyses competitor pricing (via web data), cost structures, demand elasticity, customer segments, and margin targets to recommend optimal pricing. Can auto-adjust quotes based on customer purchase history, volume discounts, and seasonal factors. Integrates with BC pricing and sales modules.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-med">Medium Effort</span>
+            <span class="tag tag-impact">High Sales Impact</span>
+            <span class="tag tag-external">External Agent + BC Integration</span>
+            <span class="tag tag-vertical">Distribution / Manufacturing</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>NetSuite 2026 R1 introduced AI-assisted advanced pricing</strong> for centralising and governing complex, policy-driven pricing at scale. (<a href="https://www.circularedge.com/blog/netsuite-2026-release-1-key-highlights/">Circular Edge</a>)</li>
+                <li><strong>Business Central Copilot already suggests sales lines</strong> based on customer purchase history and seasonal trends. Wiise can extend this into dynamic pricing. (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/copilot-overview">Microsoft Learn</a>)</li>
+                <li>McKinsey estimates that <strong>AI-driven pricing can increase margins by 2&ndash;5%</strong> across manufacturing and distribution.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 8 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">8</span> Proactive Anomaly Detection & Business Health Alerts</h3>
+        <p><strong>What:</strong> An always-on AI agent that monitors key business metrics in BC and proactively alerts users when something unusual happens: unexpected cost spikes, margin erosion, unusual transaction patterns, overdue receivables concentration, cash flow trajectory warnings, or compliance deadline reminders. Delivered via email digest, Teams notification, or in-app alerts.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-low">Low-Med Effort</span>
+            <span class="tag tag-impact">High Sales Impact</span>
+            <span class="tag tag-bc">Business Central + External</span>
+            <span class="tag tag-vertical">All Verticals</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>MYOB Acumatica's AI Advisor</strong> focuses specifically on anomaly detection and converting ERP data into actionable insights. (<a href="https://alphabiz.com.au/ai-in-myob-blog/">AlphaBiz</a>)</li>
+                <li><strong>NetSuite's Intelligent Close Manager</strong> uses advanced analytics to continuously monitor close activities, trends, and variances. (<a href="https://www.forvismazars.us/forsights/2026/01/what-s-new-with-netsuite-in-2026-ai-driven-erp-innovation">Forvis Mazars</a>)</li>
+                <li>AI-driven accounting tools reduce manual entry errors by <strong>30%</strong> and flag anomalies before they become issues. (<a href="https://durity.com/en-us/blog/best-ai-tools-for-accounting/">Durity</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 9 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">9</span> AI Document & Report Generation Agent</h3>
+        <p><strong>What:</strong> An agent that auto-generates business documents from BC data: monthly financial summaries with narrative commentary, board reports, BAS preparation summaries, customer statements with personalised notes, and compliance reports for NDIS audits. Uses generative AI to produce human-readable narratives from structured data.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-med">Medium Effort</span>
+            <span class="tag tag-impact">High Sales Impact</span>
+            <span class="tag tag-external">External Agent + BC Data</span>
+            <span class="tag tag-vertical">All Verticals / NDIS</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>Business Central Copilot "Record Summarisation"</strong> already summarises customer records and sales orders. Extending this to full document generation is a natural progression. (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/copilot-overview">Microsoft Learn</a>)</li>
+                <li><strong>NetSuite introduced narrative reporting</strong> as part of its AI-in-finance capabilities for 2026. (<a href="https://erp.today/2025-was-a-pivotal-point-for-oracle-netsuite-where-its-ai-roadmap-is-heading-in-2026/">ERP Today</a>)</li>
+                <li>NDIS providers need audit-ready documentation &mdash; AI-generated progress notes and compliance summaries directly address the <strong>40% admin overhead</strong> in the sector. (<a href="https://teamdsc.com.au/resources/an-ai-framework-for-ndis-providers">Team DSC</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IDEA 10 -->
+    <div class="idea-card">
+        <h3><span class="idea-number">10</span> Multi-Agent Workflow Orchestrator for Complex Processes</h3>
+        <p><strong>What:</strong> A platform capability (not just a single agent) that allows multiple AI agents to coordinate on complex business processes. Example: Procure-to-Pay flow where one agent handles requisitions, another manages approvals, a third processes invoices, and a fourth reconciles payments &mdash; with a "supervisor agent" ensuring consistency and escalating exceptions. Built on Microsoft Copilot Studio's multi-agent orchestration.</p>
+        <p><strong>Why this is strategic:</strong> This is the platform play. It positions Wiise not just as an ERP with AI features, but as an <strong>agentic business platform</strong>. Higher effort but creates deep competitive moat.</p>
+
+        <div class="tags">
+            <span class="tag tag-effort-high">Higher Effort</span>
+            <span class="tag tag-impact">Strategic / Long-term</span>
+            <span class="tag tag-bc">Copilot Studio + BC</span>
+            <span class="tag tag-vertical">All Verticals</span>
+        </div>
+
+        <div class="evidence">
+            <div class="evidence-title">Market Evidence</div>
+            <ul>
+                <li><strong>FedEx uses hierarchical agent structures</strong> &mdash; "manager agents" overseeing workflows, "worker agents" executing tasks, "audit agents" verifying outcomes. Plans to embed agents in 50%+ of workflows by 2028. (<a href="https://www.pymnts.com/artificial-intelligence-2/2026/fedex-plans-agent-workforce-in-over-50percent-of-workflows-by-2028/">PYMNTS</a>)</li>
+                <li><strong>Microsoft Copilot Studio supports multi-agent orchestration</strong> that routes tasks to specialised agents, including third-party models like Anthropic's Claude. (<a href="https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/">Microsoft 365 Blog</a>)</li>
+                <li><strong>Business Central 2026 introduces the AI Development Toolkit</strong> for designing custom agents with natural language instructions, sandbox testing, and JSON-exportable agent definitions. (<a href="https://msdynamicsworld.com/blog-post/whats-coming-dynamics-365-business-central-2026">MSDynamicsWorld</a>)</li>
+                <li><strong>Salesforce's Agentforce 360 generated $800M ARR</strong> from agentic AI, with 12,000 customers. Deloitte predicts enterprises will move to coordinated multi-agent systems in 2026. (<a href="https://erp.today/5-predictions-what-salesforce-leaders-expect-from-enterprise-ai-agents-in-2026/">ERP Today</a>)</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: COMPETITOR LANDSCAPE -->
+<!-- ============================================ -->
+<section id="competitors">
+<div class="container">
+    <h2>Competitor AI Landscape</h2>
+    <p>A snapshot of what Wiise's competitors are shipping or announcing in AI/agentic capabilities.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Competitor</th>
+                <th>Key AI Features (2025&ndash;2026)</th>
+                <th>Wiise Implication</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>MYOB Acumatica</strong></td>
+                <td>AI AP Bill Entry, AI Expense Creation, AI Advisor (anomaly detection), AI Assistant (autocomplete), natural language querying</td>
+                <td>Direct AU/NZ competitor. Wiise must match AP automation and NL querying at minimum. NDIS and supply chain depth is the differentiation opportunity.</td>
+            </tr>
+            <tr>
+                <td><strong>Oracle NetSuite</strong></td>
+                <td>Ask Oracle (NL queries), Autonomous Agents, Intelligent Close Manager, AI-assisted pricing, SuiteAgents framework for partners</td>
+                <td>NetSuite is aggressive on AI-first branding. "Ask Oracle" is a strong demo feature. Wiise should prioritise "Ask Wiise" as a counterpoint.</td>
+            </tr>
+            <tr>
+                <td><strong>Microsoft BC (native)</strong></td>
+                <td>Sales Order Agent, Payables Agent, Analysis Assist, Copilot record summarisation, AI Dev Toolkit (2026), Copilot Studio custom agents</td>
+                <td>Wiise benefits from these as a BC partner &mdash; activate, customise, and brand them. The risk is that other BC partners do the same. Speed + AU-specific value-add = differentiation.</td>
+            </tr>
+            <tr>
+                <td><strong>Salesforce</strong></td>
+                <td>Agentforce 360, $800M ARR from agentic AI, 12K customers, multi-agent orchestration, back-office expansion via Regrello acquisition</td>
+                <td>Salesforce is pushing into ERP-adjacent processes. Validates the agentic approach. Wiise's advantage is full ERP depth vs. Salesforce's CRM-first approach.</td>
+            </tr>
+            <tr>
+                <td><strong>SAP</strong></td>
+                <td>Joule AI copilot across S/4HANA, embedded analytics, supply chain control tower</td>
+                <td>Enterprise-focused. Less relevant to Wiise's SMB market, but sets expectations for what "AI in ERP" means.</td>
+            </tr>
+            <tr>
+                <td><strong>Xero</strong></td>
+                <td>AI-powered bank reconciliation, Just Ask Xero (natural language), AI invoice coding</td>
+                <td>Xero is accounting-only, not ERP. But many Wiise prospects start with Xero. Wiise AI needs to be demonstrably more capable.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: PRIORITY MATRIX -->
+<!-- ============================================ -->
+<section id="priority">
+<div class="container">
+    <h2>Priority Matrix</h2>
+    <p>Ideas plotted by implementation effort vs. sales/marketing impact to help the LT prioritise.</p>
+
+    <div class="matrix">
+        <div class="matrix-cell q1">
+            <h4>Quick Wins (Low Effort, High Impact)</h4>
+            <ol>
+                <li><strong>Idea 3:</strong> AI Sales Order Agent &mdash; Microsoft already built it, activate & brand</li>
+                <li><strong>Idea 1:</strong> AP Agent &mdash; extend Microsoft's Payables Agent with AU logic</li>
+                <li><strong>Idea 4:</strong> Bank Rec & Cash Flow &mdash; enhance existing BC Copilot features</li>
+            </ol>
+        </div>
+        <div class="matrix-cell q2">
+            <h4>Strategic Bets (Medium Effort, Very High Impact)</h4>
+            <ol>
+                <li><strong>Idea 2:</strong> "Ask Wiise" NL Assistant &mdash; strongest demo/sales differentiation</li>
+                <li><strong>Idea 5:</strong> NDIS Compliance Agent &mdash; vertical differentiation, no competitor has this</li>
+                <li><strong>Idea 6:</strong> Demand Forecasting &mdash; compelling for supply chain customers</li>
+            </ol>
+        </div>
+        <div class="matrix-cell q3">
+            <h4>Value Adds (Low-Med Effort, Good Impact)</h4>
+            <ol>
+                <li><strong>Idea 8:</strong> Anomaly Detection &mdash; proactive alerts, matches MYOB AI Advisor</li>
+                <li><strong>Idea 9:</strong> Document Generation &mdash; board reports, BAS summaries, NDIS audit docs</li>
+            </ol>
+        </div>
+        <div class="matrix-cell q4">
+            <h4>Platform Play (Higher Effort, Strategic Impact)</h4>
+            <ol>
+                <li><strong>Idea 7:</strong> Smart Pricing Agent &mdash; complex but high-margin vertical feature</li>
+                <li><strong>Idea 10:</strong> Multi-Agent Orchestrator &mdash; long-term platform moat</li>
+            </ol>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: ROADMAP -->
+<!-- ============================================ -->
+<section id="roadmap">
+<div class="container">
+    <h2>Suggested Implementation Roadmap</h2>
+
+    <div class="roadmap">
+        <div class="roadmap-item">
+            <span class="roadmap-phase">Phase 1: Q2 2026 (Now &ndash; June)</span>
+            <h4>Activate & Brand Microsoft's Built-in Agents</h4>
+            <ul>
+                <li>Enable <strong>Sales Order Agent</strong> &amp; <strong>Payables Agent</strong> in Wiise environments</li>
+                <li>Customise for AU/NZ: GST handling, Australian address formats, AU bank file formats</li>
+                <li>Enhance <strong>bank reconciliation</strong> with AU-specific bank rules</li>
+                <li>Build <strong>"Ask Wiise" prototype</strong> using BC APIs + Azure OpenAI / Copilot Studio</li>
+                <li>Create compelling demo scripts for sales team</li>
+            </ul>
+        </div>
+
+        <div class="roadmap-item">
+            <span class="roadmap-phase">Phase 2: Q3 2026 (July &ndash; September)</span>
+            <h4>Vertical AI Agents</h4>
+            <ul>
+                <li>Launch <strong>NDIS Compliance Agent</strong> (timed with mandatory SIL registration, July 2026)</li>
+                <li>Deploy <strong>demand forecasting</strong> for pilot supply chain &amp; distribution customers</li>
+                <li>Ship <strong>anomaly detection alerts</strong> (email digest + Teams notifications)</li>
+                <li>Expand "Ask Wiise" to GA with pre-built question templates per vertical</li>
+            </ul>
+        </div>
+
+        <div class="roadmap-item">
+            <span class="roadmap-phase">Phase 3: Q4 2026 (October &ndash; December)</span>
+            <h4>Intelligence Layer</h4>
+            <ul>
+                <li>Launch <strong>AI document &amp; report generation</strong> (board reports, BAS summaries)</li>
+                <li>Introduce <strong>smart pricing recommendations</strong> for distribution customers</li>
+                <li>Begin <strong>multi-agent orchestration</strong> pilot (procure-to-pay workflow)</li>
+                <li>Build <strong>cash flow forecasting v2</strong> with ML models on customer-specific data</li>
+            </ul>
+        </div>
+
+        <div class="roadmap-item">
+            <span class="roadmap-phase">Phase 4: H1 2027</span>
+            <h4>Platform & Scale</h4>
+            <ul>
+                <li>GA of <strong>multi-agent orchestrator</strong> for complex workflows</li>
+                <li>Open <strong>agent marketplace</strong> for partner-built vertical agents</li>
+                <li>Advanced supply chain agents: supplier risk monitoring, automated reordering</li>
+                <li>AI-powered onboarding agent for new Wiise customers</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: TECHNICAL APPROACH -->
+<!-- ============================================ -->
+<section id="technical">
+<div class="container">
+    <h2>Technical Approach</h2>
+
+    <h3>Building Within Business Central</h3>
+    <p>Business Central 2025 Wave 2+ provides native capabilities for AI development:</p>
+    <ul>
+        <li><strong>System.AI module in AL:</strong> Integrate with Azure OpenAI Service, register capabilities, handle governance. (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/ai-build-capability-in-al">Microsoft Learn</a>)</li>
+        <li><strong>Microsoft-managed Azure OpenAI resources:</strong> No need for customers to provision their own AI infrastructure. Billing via Copilot credits (prepaid or pay-as-you-go). (<a href="https://learn.microsoft.com/en-us/dynamics365/release-plan/2025wave2/smb/dynamics365-business-central/copilot-agents">Microsoft Learn</a>)</li>
+        <li><strong>AI Development Toolkit (2026):</strong> Define agents in natural language, test in sandbox, export as JSON, version control in GitHub. (<a href="https://msdynamicsworld.com/blog-post/whats-coming-dynamics-365-business-central-2026">MSDynamicsWorld</a>)</li>
+        <li><strong>Partner billing options:</strong> Custom Billed (by Wiise), Microsoft Billed, or Not Billed &mdash; flexible monetisation. (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/ai-build-capability-in-al">Microsoft Learn</a>)</li>
+    </ul>
+
+    <h3>Building External Agents (Outside Business Central)</h3>
+    <p>For capabilities that need more flexibility or aren't suited to AL development:</p>
+    <ul>
+        <li><strong>Copilot Studio:</strong> Build custom agents with multi-agent orchestration, connect to BC via APIs, publish to Teams/web/Slack. Supports Anthropic Claude and other models alongside OpenAI. (<a href="https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/">Microsoft 365 Blog</a>)</li>
+        <li><strong>Azure AI + BC APIs:</strong> Build Python/Node.js agents that query BC data via OData/REST APIs, process with Azure OpenAI or Anthropic Claude, and write back results.</li>
+        <li><strong>LangChain/LangGraph:</strong> Mature open-source agent frameworks for building multi-step reasoning agents with tool use. Well-suited for "Ask Wiise" and document generation agents.</li>
+        <li><strong>Anthropic Claude Agent SDK:</strong> Purpose-built for autonomous agents. Claude Sonnet 4.5 is now available in Copilot Studio for complex tasks. (<a href="https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/">Microsoft 365 Blog</a>)</li>
+    </ul>
+
+    <h3>Recommended Architecture Pattern</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Layer</th>
+                <th>Technology</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ERP Core</td>
+                <td>Business Central + AL extensions</td>
+                <td>Data layer, transactions, business logic</td>
+            </tr>
+            <tr>
+                <td>Agent Orchestration</td>
+                <td>Copilot Studio / Azure AI</td>
+                <td>Agent definitions, routing, governance</td>
+            </tr>
+            <tr>
+                <td>AI Models</td>
+                <td>Azure OpenAI (GPT-4o) + Anthropic Claude</td>
+                <td>Reasoning, generation, analysis</td>
+            </tr>
+            <tr>
+                <td>Specialised ML</td>
+                <td>Azure ML / Python services</td>
+                <td>Demand forecasting, anomaly detection, pricing models</td>
+            </tr>
+            <tr>
+                <td>User Interface</td>
+                <td>BC web client, Teams, Copilot chat, Email</td>
+                <td>Multi-channel agent interaction</td>
+            </tr>
+            <tr>
+                <td>Data Pipeline</td>
+                <td>BC APIs (OData/REST) + Azure Data Lake</td>
+                <td>Data extraction, enrichment, ML training</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+<!-- ============================================ -->
+<!-- SECTION: REFERENCES -->
+<!-- ============================================ -->
+<section id="references">
+<div class="container">
+    <h2>Key References & Sources</h2>
+
+    <h3>Gartner Research</h3>
+    <ul>
+        <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025">Gartner: 40% of Enterprise Apps Will Feature AI Agents by 2026</a></li>
+        <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-02-24-gartner-predicts-embedded-ai-in-cloud-erp-applications-will-drive-a-30-percent-faster-financial-close-by-2028">Gartner: Embedded AI in Cloud ERP Will Drive 30% Faster Financial Close by 2028</a></li>
+        <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-1-15-gartner-says-worldwide-ai-spending-will-total-2-point-5-trillion-dollars-in-2026">Gartner: Worldwide AI Spending Will Total $2.5 Trillion in 2026</a></li>
+        <li><a href="https://www.gartner.com/en/articles/strategic-predictions-for-2026">Gartner: Strategic Predictions for 2026</a></li>
+    </ul>
+
+    <h3>Microsoft Business Central & Copilot</h3>
+    <ul>
+        <li><a href="https://learn.microsoft.com/en-us/dynamics365/release-plan/2025wave2/smb/dynamics365-business-central/copilot-agents">Business Central 2025 Wave 2: Copilot & Agents</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/copilot-overview">Copilot in Business Central Overview</a></li>
+        <li><a href="https://msdynamicsworld.com/blog-post/whats-coming-dynamics-365-business-central-2026">What's Coming to Business Central in 2026</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/ai-build-capability-in-al">Build Copilot Capability in AL</a></li>
+        <li><a href="https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/">Microsoft 365 Blog: Copilot & Agents (March 2026)</a></li>
+    </ul>
+
+    <h3>FedEx Agentic AI</h3>
+    <ul>
+        <li><a href="https://www.pymnts.com/artificial-intelligence-2/2026/fedex-plans-agent-workforce-in-over-50percent-of-workflows-by-2028/">FedEx Plans Agent Workforce in Over 50% of Workflows by 2028 (PYMNTS)</a></li>
+        <li><a href="https://newsroom.fedex.com/newsroom/global-english/fedex-dataworks-and-servicenow-unite-ai-data-and-workflows-to-power-supply-chains-of-the-future">FedEx Dataworks & ServiceNow Partnership</a></li>
+        <li><a href="https://aiexpert.network/ai-at-fedex/">Case Study: FedEx's AI-Powered Supply Chain Revolution (AIX)</a></li>
+    </ul>
+
+    <h3>Salesforce Agentforce</h3>
+    <ul>
+        <li><a href="https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/">Salesforce: Agentforce 360 Announcement</a></li>
+        <li><a href="https://erp.today/5-predictions-what-salesforce-leaders-expect-from-enterprise-ai-agents-in-2026/">5 Predictions for Enterprise AI Agents in 2026 (ERP Today)</a></li>
+        <li><a href="https://markets.financialcontent.com/stocks/article/finterra-2026-3-13-the-agentic-era-inside-salesforces-crm-114-ai-revenue-surge-and-the-agentforce-revolution">Salesforce's 114% AI Revenue Surge</a></li>
+    </ul>
+
+    <h3>NetSuite & MYOB</h3>
+    <ul>
+        <li><a href="https://erp.today/2025-was-a-pivotal-point-for-oracle-netsuite-where-its-ai-roadmap-is-heading-in-2026/">NetSuite AI Roadmap 2026 (ERP Today)</a></li>
+        <li><a href="https://www.circularedge.com/blog/netsuite-2026-release-1-key-highlights/">NetSuite 2026 R1 Key Highlights</a></li>
+        <li><a href="https://www.accountantsdaily.com.au/technology/21934-myob-automatica-launches-new-ai-experiences">MYOB Acumatica AI Launch (Accountants Daily)</a></li>
+        <li><a href="https://alphabiz.com.au/ai-in-myob-blog/">AI in MYOB &ndash; What's Coming (AlphaBiz)</a></li>
+        <li><a href="https://www.myob.com/au/insight/post/midsized-business-ai-payoff">MYOB: AI Payoff for Mid-Sized Businesses</a></li>
+    </ul>
+
+    <h3>NDIS & Australian Market</h3>
+    <ul>
+        <li><a href="https://teamdsc.com.au/resources/an-ai-framework-for-ndis-providers">AI Framework for NDIS Providers (Team DSC)</a></li>
+        <li><a href="https://www.ndis.gov.au/news/8492-framework-artificial-intelligence-enabled-assistive-technology-supports-under-ndis">NDIS: Framework for AI-Enabled Assistive Technology</a></li>
+        <li><a href="https://www.openpr.com/news/4417896/willow-launches-ai-powered-ndis-compliance-platform-built">Willow AI NDIS Compliance Platform Launch</a></li>
+        <li><a href="https://www.entiprius.com/solutions/ndis-plan-management-software">Entiprius NDIS Plan Management Software</a></li>
+    </ul>
+
+    <h3>Invoice Automation & Financial AI</h3>
+    <ul>
+        <li><a href="https://www.artsyltech.com/blog/invoice-processing-automation-guide">Invoice Processing Automation: 2025 ROI Guide (Artsyl)</a></li>
+        <li><a href="https://www.gtreasury.com/solutions/cash/cash-flow-forecasting/ar-ap">GTreasury: AI Cash Flow Forecasting</a></li>
+        <li><a href="https://erpsoftwareblog.com/2025/08/the-power-of-ai-in-business-central-automation-forecasting-why-it-matters/">AI in Business Central: Automation & Forecasting</a></li>
+    </ul>
+
+    <h3>Demand Forecasting & Supply Chain</h3>
+    <ul>
+        <li><a href="https://indatalabs.com/blog/ai-demand-forecasting">AI Demand Forecasting Trends 2025 (InDataLabs)</a></li>
+        <li><a href="https://www.agilesoftlabs.com/blog/2026/02/ai-inventory-demand-forecasting">AI Inventory Demand Forecasting 2026 (AgileSoft Labs)</a></li>
+        <li><a href="https://www.oracle.com/scm/ai-demand-forecasting/">Oracle: AI in Demand Forecasting</a></li>
+    </ul>
+</div>
+</section>
+
+<footer style="background: var(--primary); color: white; padding: 24px 0; text-align: center; font-size: 0.85em; opacity: 0.9;">
+    <div class="container">
+        <p>Wiise AI & Agentic Strategy &bull; Prepared March 2026 &bull; For Internal Leadership Team Use Only</p>
+        <p style="margin-top: 8px; opacity: 0.7;">This document contains market research and strategic recommendations. All cited sources are publicly available.</p>
+    </div>
+</footer>
+
+</body>
+</html>
